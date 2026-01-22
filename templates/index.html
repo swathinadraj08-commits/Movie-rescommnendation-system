@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Recommendation System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-slide-in {
+            animation: slideIn 0.6s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 min-h-screen">
+    <!-- Separate Header -->
+    <header class="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-4 shadow-lg">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h1 class="text-3xl md:text-4xl font-bold mb-1 flex items-center justify-center gap-2">
+                Movie Recommendation System
+            </h1>
+            <p class="text-blue-100 text-base">Find your next favorite movie based on your preferences</p>
+        </div>
+    </header>
+
+    <!-- Main Content with Movie Stickers Background -->
+    <div class="relative min-h-[calc(100vh-200px)] flex items-center justify-center py-12 px-4 overflow-hidden">
+        
+        <!-- Movie Stickers Background -->
+        <div class="absolute inset-0 pointer-events-none overflow-hidden">
+            <!-- Sticker 1: Top Left -->
+            <div class="absolute top-12 left-8 text-white text-opacity-20 font-bold text-2xl transform -rotate-12">
+                <div class="bg-red-600 px-3 py-2 rounded-lg shadow-lg">
+                    DRAMA
+                </div>
+            </div>
+            
+            <!-- Sticker 2: Top Center-Left -->
+            <div class="absolute top-20 left-32 text-yellow-300 text-5xl transform rotate-45 opacity-20">
+            </div>
+            
+            <!-- Sticker 3: Top Right -->
+            <div class="absolute top-16 right-12 text-white text-opacity-20 font-bold text-xl transform rotate-12">
+                <div class="bg-purple-600 px-4 py-2 rounded-full shadow-lg">ACTION</div>
+            </div>
+            
+            <!-- Sticker 4: Top Far Right -->
+            <div class="absolute top-40 right-8 text-white text-4xl opacity-20 transform -rotate-45">
+            </div>
+            
+            <!-- Sticker 5: Middle Left -->
+            <div class="absolute top-1/2 left-4 text-white text-opacity-15 font-bold text-lg transform -rotate-45">
+                <div class="bg-blue-600 px-3 py-2 rounded shadow-lg">CINEMA</div>
+            </div>
+            
+            <!-- Sticker 6: Middle Left-Bottom -->
+            <div class="absolute bottom-32 left-12 text-white text-6xl opacity-15 transform rotate-12">
+            </div>
+            
+            <!-- Sticker 7: Bottom Left -->
+            <div class="absolute bottom-16 left-24 text-white text-opacity-20 font-bold text-2xl transform rotate-45">
+                <div class="bg-green-600 px-3 py-2 rounded-lg shadow-lg">COMEDY</div>
+            </div>
+            
+            <!-- Sticker 8: Bottom Center-Left -->
+            <div class="absolute bottom-12 left-1/3 text-white text-5xl opacity-20">
+            </div>
+            
+            <!-- Sticker 9: Bottom Center-Right -->
+            <div class="absolute bottom-24 right-1/4 text-white text-opacity-15 font-bold text-xl transform -rotate-45">
+                <div class="bg-pink-600 px-3 py-2 rounded shadow-lg">ROMANCE</div>
+            </div>
+            
+            <!-- Sticker 10: Bottom Right -->
+            <div class="absolute bottom-20 right-16 text-white text-6xl opacity-20 transform rotate-12">
+                <svg class="w-20 h-20" fill="currentColor" viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zm-10-9l6 3.5-6 3.5v-7z"/></svg>
+            </div>
+            
+            <!-- Sticker 11: Far Right Top -->
+            <div class="absolute top-1/3 right-4 text-white text-opacity-20 font-bold text-lg transform rotate-45">
+                <div class="bg-red-700 px-3 py-2 rounded-lg shadow-lg">THRILLER</div>
+            </div>
+            
+            <!-- Sticker 12: Bottom Far Right -->
+            <div class="absolute bottom-40 right-6 text-yellow-300 text-4xl opacity-15 transform -rotate-12 flex gap-1">
+                <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+        </div>
+
+        <!-- Form Container -->
+        <div class="relative z-10 bg-white rounded-3xl shadow-2xl p-6 md:p-8 max-w-xl w-full animate-slide-in">
+            
+            <!-- Form Section -->
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">Select Your Preferences</h2>
+                <form method="POST" action="/recommend" class="space-y-6">
+                    
+                    <!-- Genre Selection -->
+                    <div>
+                        <label for="genre" class="block text-base font-semibold text-gray-700 mb-2 flex items-center gap-2">
+                            Genre:
+                        </label>
+                        <select id="genre" name="genre" required class="w-full px-3 py-2 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100 transition">
+                            <option value="">-- Select Genre --</option>
+                            <option value="Action">Action</option>
+                            <option value="Comedy">Comedy</option>
+                            <option value="Drama">Drama</option>
+                            <option value="Thriller">Thriller</option>
+                            <option value="Romance">Romance</option>
+                        </select>
+                    </div>
+
+                    <!-- Language Selection -->
+                    <div>
+                        <label for="language" class="block text-base font-semibold text-gray-700 mb-2 flex items-center gap-2">
+                            Language:
+                        </label>
+                        <select id="language" name="language" required class="w-full px-3 py-2 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100 transition">
+                            <option value="">-- Select Language --</option>
+                            <option value="English">English</option>
+                            <option value="Tamil">Tamil</option>
+                            <option value="Hindi">Hindi</option>
+                        </select>
+                    </div>
+
+                    <!-- Minimum Rating Selection -->
+                    <div>
+                        <label for="rating" class="block text-base font-semibold text-gray-700 mb-2 flex items-center gap-2">
+                            Minimum Rating:
+                        </label>
+                        <input 
+                            type="number" 
+                            id="rating" 
+                            name="rating" 
+                            min="0" 
+                            max="10" 
+                            step="0.1" 
+                            value="0"
+                            placeholder="Enter minimum rating (0-10)"
+                            class="w-full px-3 py-2 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-100 transition"
+                        >
+                        <p class="text-xs text-gray-500 mt-1">Leave at 0 to see all movies in this category</p>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold py-2 px-6 rounded-lg transition transform hover:scale-105 active:scale-95 mt-6 flex items-center justify-center gap-2">
+                        Get Recommendations
+                    </button>
+                </form>
+            </div>
+
+            <!-- Information Section -->
+            <div class="border-t-2 border-gray-200 pt-6">
+                <h3 class="text-lg font-bold text-gray-800 mb-3 flex items-center gap-2">
+                    How it works:
+                </h3>
+                <ul class="space-y-2 text-gray-700 text-sm">
+                    <li class="flex items-start">
+                        <span class="text-blue-500 mr-2 font-bold">→</span>
+                        <span>Select your preferred genre from the dropdown</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-blue-500 mr-2 font-bold">→</span>
+                        <span>Choose your preferred language</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-blue-500 mr-2 font-bold">→</span>
+                        <span>Set a minimum rating threshold (optional)</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-blue-500 mr-2 font-bold">→</span>
+                        <span>Click "Get Recommendations" to see matching movies</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 text-center py-6 border-t border-gray-700">
+        <p>&copy; 2024 Movie Recommendation App | Built with Flask & SQLite</p>
+    </footer>
+</body>
+</html>
